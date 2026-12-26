@@ -6,7 +6,7 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-bg-light dark:bg-bg-dark">
+      <div className="min-h-screen flex items-center justify-center bg-[#0a1a18]">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
