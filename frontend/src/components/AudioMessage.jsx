@@ -63,13 +63,13 @@ function AudioMessage({ src, isMe }) {
         {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
       </button>
       <div className="flex-1 flex items-center gap-2">
-        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isMe ? 'bg-[#06302b]/20 dark:bg-white/25' : 'bg-gray-300 dark:bg-gray-600'}`}>
+        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isMe ? 'bg-[#06302b]/20' : 'bg-gray-300'}`}>
           <div
-            className={`h-full rounded-full ${isMe ? 'bg-[#06302b] dark:bg-white' : 'bg-primary'}`}
+            className={`h-full rounded-full ${isMe ? 'bg-[#06302b]' : 'bg-primary'}`}
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className={`text-[10px] flex-shrink-0 ${isMe ? 'text-[#47655e] dark:text-white/70' : 'text-gray-400'}`}>
+        <span className={`text-[10px] flex-shrink-0 ${isMe ? 'text-[#47655e]' : 'text-gray-400'}`}>
           {formatTime(audioRef.current?.currentTime > 0 ? (isPlaying ? audioRef.current.currentTime : duration) : duration)}
         </span>
       </div>
