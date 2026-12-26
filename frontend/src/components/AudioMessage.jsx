@@ -57,19 +57,19 @@ function AudioMessage({ src, isMe }) {
       <button
         onClick={togglePlay}
         className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${
-          isMe ? 'bg-white/20 text-white' : 'bg-primary/15 text-primary'
+          isMe ? 'bg-[#06302b] text-[#5ef2c8]' : 'bg-primary/15 text-primary'
         }`}
       >
         {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
       </button>
       <div className="flex-1 flex items-center gap-2">
-        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isMe ? 'bg-white/25' : 'bg-gray-300 dark:bg-gray-600'}`}>
+        <div className={`flex-1 h-1 rounded-full overflow-hidden ${isMe ? 'bg-[#06302b]/20 dark:bg-white/25' : 'bg-gray-300 dark:bg-gray-600'}`}>
           <div
-            className={`h-full rounded-full ${isMe ? 'bg-white' : 'bg-primary'}`}
+            className={`h-full rounded-full ${isMe ? 'bg-[#06302b] dark:bg-white' : 'bg-primary'}`}
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className={`text-[10px] flex-shrink-0 ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
+        <span className={`text-[10px] flex-shrink-0 ${isMe ? 'text-[#47655e] dark:text-white/70' : 'text-gray-400'}`}>
           {formatTime(audioRef.current?.currentTime > 0 ? (isPlaying ? audioRef.current.currentTime : duration) : duration)}
         </span>
       </div>

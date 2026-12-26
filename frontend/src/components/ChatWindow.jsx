@@ -277,10 +277,10 @@ function ChatWindow({ selectedUser, onBack }) {
 
     if (!selectedUser) {
         return (
-            <div className="flex flex-1 items-center justify-center bg-bg-light dark:bg-bg-dark">
+            <div className="flex flex-1 items-center justify-center bg-[#f2faf7] dark:bg-[#0b141a] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
                 <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                        <MessageCircle className="text-primary" size={32} />
+                    <div className="w-16 h-16 rounded-3xl bg-[#06302b] flex items-center justify-center mx-auto mb-4">
+                        <MessageCircle className="text-[#5ef2c8]" size={32} />
                     </div>
                     <p className="text-gray-500 dark:text-gray-400">Select a conversation to start chatting</p>
                 </div>
@@ -291,7 +291,7 @@ function ChatWindow({ selectedUser, onBack }) {
     const isOnline = onlineUsers.includes(selectedUser._id);
 
     return (
-        <div className="flex-1 flex flex-col h-full bg-bg-light dark:bg-bg-dark">
+        <div className="flex-1 flex flex-col h-full bg-[#f2faf7] dark:bg-[#0b141a] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
             {/* Header */}
             <div className="p-4 flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <button onClick={onBack} className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 active:bg-gray-200 dark:active:bg-gray-700 transition-colors">
@@ -333,7 +333,16 @@ function ChatWindow({ selectedUser, onBack }) {
                 ) : (
                     [...messages, ...calls.map((c) => ({ ...c, __isCall: true }))]
                         .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
-                        .map((item) => {
+                        .map((item, index, all) => {
+                            const day = new Date(item.createdAt).toDateString();
+                            const newDay = index === 0 || new Date(all[index - 1].createdAt).toDateString() !== day;
+                            const dayLine = newDay && (
+                                <div className="flex justify-center">
+                                    <span className="px-3 py-1 rounded-xl bg-white dark:bg-gray-800 text-xs text-[#47655e] dark:text-gray-400 shadow-sm">
+                                        {day === new Date().toDateString() ? 'Today' : new Date(item.createdAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
+                                    </span>
+                                </div>
+                            );
                             if (item.__isCall) {
                                 const isMe = item.callerId?.toString() === myId?.toString();
                                 const label =
@@ -344,13 +353,16 @@ function ChatWindow({ selectedUser, onBack }) {
                                             : 'Call declined';
                                 const Icon = item.status === 'answered' ? Phone : item.status === 'missed' ? PhoneMissed : PhoneOff;
                                 return (
-                                    <div key={item._id} className="flex justify-center">
+                                    <div key={item._id} className="space-y-3">
+                                        {dayLine}
+                                        <div className="flex justify-center">
                                         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs text-gray-500 dark:text-gray-400">
                                             <Icon size={13} className={item.status !== 'answered' ? 'text-red-400' : ''} />
                                             <span>{label}</span>
                                             <span className="text-gray-400">
                                                 {new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </span>
+                                        </div>
                                         </div>
                                     </div>
                                 );
@@ -359,15 +371,17 @@ function ChatWindow({ selectedUser, onBack }) {
                             const msg = item;
                             const isMe = msg.senderId?.toString() === myId?.toString();
                             return (
-                                <div key={msg._id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
+                                <div key={msg._id} className="space-y-3">
+                                    {dayLine}
+                                    <div className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                                     <div
                                         className={`max-w-[75%] rounded-2xl text-sm overflow-hidden ${isMe
-                                            ? 'bg-primary text-white rounded-br-sm'
+                                            ? 'bg-[#c4f7e6] text-[#06302b] dark:bg-[#0f5c50] dark:text-white rounded-br-sm shadow-sm'
                                             : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-sm shadow-sm'
                                             }`}
                                     >
                                         {msg.statusReply && (
-                                            <div className={`mx-2 mt-2 p-2 rounded-lg border-l-4 flex items-center gap-2 ${isMe ? 'bg-white/15 border-white/50' : 'bg-gray-100 dark:bg-gray-700 border-primary'
+                                            <div className={`mx-2 mt-2 p-2 rounded-lg border-l-4 flex items-center gap-2 ${isMe ? 'bg-[#06302b]/10 dark:bg-white/15 border-[#128c7e]' : 'bg-gray-100 dark:bg-gray-700 border-primary'
                                                 }`}>
                                                 {msg.statusReply.type === 'text' ? (
                                                     <div
@@ -383,7 +397,7 @@ function ChatWindow({ selectedUser, onBack }) {
                                                 ) : (
                                                     <video src={msg.statusReply.content} className="w-9 h-9 rounded object-cover flex-shrink-0" muted />
                                                 )}
-                                                <p className={`text-xs ${isMe ? 'text-white/80' : 'text-gray-500 dark:text-gray-400'}`}>
+                                                <p className={`text-xs ${isMe ? 'text-[#47655e] dark:text-white/80' : 'text-gray-500 dark:text-gray-400'}`}>
                                                     Replied to status
                                                 </p>
                                             </div>
@@ -402,18 +416,19 @@ function ChatWindow({ selectedUser, onBack }) {
                                        {(msg.text || (isMe && !msg.audio)) && (
                                             <div className="px-4 py-2 flex items-end gap-1.5 flex-wrap">
                                                 {msg.text && <span>{msg.text}</span>}
-                                                <span className={`text-[10px] ml-auto flex-shrink-0 flex items-center gap-1 ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
+                                                <span className={`text-[10px] ml-auto flex-shrink-0 flex items-center gap-1 ${isMe ? 'text-[#47655e] dark:text-white/70' : 'text-gray-400'}`}>
                                                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                     {isMe && (
                                                         msg.status === 'read' ? (
-                                                            <CheckCheck size={14} className="text-sky-300" />
+                                                            <CheckCheck size={14} className="text-sky-600 dark:text-sky-300" />
                                                         ) : (
-                                                            <Check size={14} className="text-white/70" />
+                                                            <Check size={14} />
                                                         )
                                                     )}
                                                 </span>
                                             </div>
                                         )}
+                                    </div>
                                     </div>
                                 </div>
                             );
