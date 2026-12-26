@@ -13,9 +13,10 @@ export function AuthProvider({ children }) {
   const connectSocket = (userId) => {
     if (socketRef.current) return;
 
-    const socket = io('https://pingtalk-production.up.railway.app', {
-      query: { userId },
-    });
+    const socket = io('https://clad-grasp-traffic.ngrok-free.dev', {
+  transports: ['websocket'],
+  query: { userId },
+});
 
     socket.on('getOnlineUsers', (users) => {
       setOnlineUsers(users);

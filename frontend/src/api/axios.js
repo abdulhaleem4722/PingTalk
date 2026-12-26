@@ -2,6 +2,7 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: '/api',
+  headers: { 'ngrok-skip-browser-warning': 'true' },
 });
 
 api.interceptors.request.use((config) => {

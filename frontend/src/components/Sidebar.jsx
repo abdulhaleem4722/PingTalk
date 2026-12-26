@@ -266,7 +266,7 @@ function Sidebar({ selectedUser, setSelectedUser }) {
                       {u.lastMessage
                         ? u.lastMessage.audio
                           ? '🎤 Voice message'
-                          : u.lastMessage.image
+                          : u.lastMessage.  
                             ? '📷 Photo'
                             : u.lastMessage.text
                         : isOnline
