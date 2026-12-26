@@ -277,12 +277,12 @@ function ChatWindow({ selectedUser, onBack }) {
 
     if (!selectedUser) {
         return (
-            <div className="flex flex-1 items-center justify-center bg-[#f2faf7] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
+            <div className="flex flex-1 items-center justify-center bg-[#0a1a18] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
                 <div className="text-center">
                     <div className="w-16 h-16 rounded-3xl bg-[#06302b] flex items-center justify-center mx-auto mb-4">
                         <MessageCircle className="text-[#5ef2c8]" size={32} />
                     </div>
-                    <p className="text-gray-500">Select a conversation to start chatting</p>
+                    <p className="text-[#8fb3aa]">Select a conversation to start chatting</p>
                 </div>
             </div>
         );
@@ -291,13 +291,13 @@ function ChatWindow({ selectedUser, onBack }) {
     const isOnline = onlineUsers.includes(selectedUser._id);
 
     return (
-        <div className="flex-1 flex flex-col h-full bg-[#f2faf7] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
+        <div className="flex-1 flex flex-col h-full bg-[#0a1a18] bg-[radial-gradient(rgba(18,140,126,0.14)_1.5px,transparent_1.5px)] bg-[size:22px_22px]">
             {/* Header */}
-            <div className="p-4 flex items-center gap-3 border-b border-gray-200 bg-white">
-                <button onClick={onBack} className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 active:bg-gray-200 transition-colors">
+            <div className="p-4 flex items-center gap-3 border-b border-white/10 bg-[#0f2624]">
+                <button onClick={onBack} className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#8fb3aa] hover:bg-[#163330] active:bg-[#1d403c] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-semibold overflow-hidden">
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-[#5ef2c8] font-semibold overflow-hidden">
                     {selectedUser.profilePic ? (
                         <img src={selectedUser.profilePic} alt={selectedUser.name} className="w-full h-full object-cover" />
                     ) : (
@@ -305,10 +305,10 @@ function ChatWindow({ selectedUser, onBack }) {
                     )}
                 </div>
                 <div className="flex-1 min-w-0">
-                    <p className="font-medium text-gray-900 truncate">{selectedUser.name}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="font-medium text-[#e6f4f0] truncate">{selectedUser.name}</p>
+                    <p className="text-xs text-[#8fb3aa]">
                         {isTyping ? (
-                            <span className="text-primary">typing...</span>
+                            <span className="text-[#5ef2c8]">typing...</span>
                         ) : isOnline ? (
                             'Online'
                         ) : (
@@ -318,7 +318,7 @@ function ChatWindow({ selectedUser, onBack }) {
                 </div>
                 <button
                     onClick={() => startCall(selectedUser)}
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary/10 active:scale-90 transition-all"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#5ef2c8] hover:bg-primary/10 active:scale-90 transition-all"
                 >
                     <Phone size={20} />
                 </button>
@@ -328,7 +328,7 @@ function ChatWindow({ selectedUser, onBack }) {
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {loading ? (
                     <div className="flex justify-center pt-8">
-                        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-6 h-6 border-2 border-[#5ef2c8] border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : (
                     [...messages, ...calls.map((c) => ({ ...c, __isCall: true }))]
@@ -338,7 +338,7 @@ function ChatWindow({ selectedUser, onBack }) {
                             const newDay = index === 0 || new Date(all[index - 1].createdAt).toDateString() !== day;
                             const dayLine = newDay && (
                                 <div className="flex justify-center">
-                                    <span className="px-3 py-1 rounded-xl bg-white text-xs text-[#47655e] shadow-sm">
+                                    <span className="px-3 py-1 rounded-xl bg-[#0f2624] text-xs text-[#a9d6cb] shadow-sm">
                                         {day === new Date().toDateString() ? 'Today' : new Date(item.createdAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
                                     </span>
                                 </div>
@@ -356,10 +356,10 @@ function ChatWindow({ selectedUser, onBack }) {
                                     <div key={item._id} className="space-y-3">
                                         {dayLine}
                                         <div className="flex justify-center">
-                                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 text-xs text-gray-500">
+                                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#163330] text-xs text-[#8fb3aa]">
                                             <Icon size={13} className={item.status !== 'answered' ? 'text-red-400' : ''} />
                                             <span>{label}</span>
-                                            <span className="text-gray-400">
+                                            <span className="text-[#8fb3aa]">
                                                 {new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </div>
@@ -376,12 +376,12 @@ function ChatWindow({ selectedUser, onBack }) {
                                     <div className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                                     <div
                                         className={`max-w-[75%] rounded-2xl text-sm overflow-hidden ${isMe
-                                            ? 'bg-[#c4f7e6] text-[#06302b] rounded-br-sm shadow-sm'
-                                            : 'bg-white text-gray-900 rounded-bl-sm shadow-sm'
+                                            ? 'bg-[#0f5c50] text-white rounded-br-sm shadow-sm'
+                                            : 'bg-[#0f2624] text-[#e6f4f0] rounded-bl-sm shadow-sm'
                                             }`}
                                     >
                                         {msg.statusReply && (
-                                            <div className={`mx-2 mt-2 p-2 rounded-lg border-l-4 flex items-center gap-2 ${isMe ? 'bg-[#06302b]/10 border-[#128c7e]' : 'bg-gray-100 border-primary'
+                                            <div className={`mx-2 mt-2 p-2 rounded-lg border-l-4 flex items-center gap-2 ${isMe ? 'bg-white/10 border-[#128c7e]' : 'bg-[#163330] border-[#5ef2c8]'
                                                 }`}>
                                                 {msg.statusReply.type === 'text' ? (
                                                     <div
@@ -397,7 +397,7 @@ function ChatWindow({ selectedUser, onBack }) {
                                                 ) : (
                                                     <video src={msg.statusReply.content} className="w-9 h-9 rounded object-cover flex-shrink-0" muted />
                                                 )}
-                                                <p className={`text-xs ${isMe ? 'text-[#47655e]' : 'text-gray-500'}`}>
+                                                <p className={`text-xs ${isMe ? 'text-[#a9d6cb]' : 'text-[#8fb3aa]'}`}>
                                                     Replied to status
                                                 </p>
                                             </div>
@@ -416,11 +416,11 @@ function ChatWindow({ selectedUser, onBack }) {
                                        {(msg.text || (isMe && !msg.audio)) && (
                                             <div className="px-4 py-2 flex items-end gap-1.5 flex-wrap">
                                                 {msg.text && <span>{msg.text}</span>}
-                                                <span className={`text-[10px] ml-auto flex-shrink-0 flex items-center gap-1 ${isMe ? 'text-[#47655e]' : 'text-gray-400'}`}>
+                                                <span className={`text-[10px] ml-auto flex-shrink-0 flex items-center gap-1 ${isMe ? 'text-[#a9d6cb]' : 'text-[#8fb3aa]'}`}>
                                                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                     {isMe && (
                                                         msg.status === 'read' ? (
-                                                            <CheckCheck size={14} className="text-sky-600" />
+                                                            <CheckCheck size={14} className="text-sky-300" />
                                                         ) : (
                                                             <Check size={14} />
                                                         )
@@ -438,7 +438,7 @@ function ChatWindow({ selectedUser, onBack }) {
             </div>
 
             {/* Input */}
-            <div className="bg-white border-t border-gray-200">
+            <div className="bg-[#0f2624] border-t border-white/10">
                 {imagePreview && (
                     <div className="px-3 pt-3">
                         <div className="relative inline-block">
@@ -471,7 +471,7 @@ function ChatWindow({ selectedUser, onBack }) {
                             <button
                                 type="button"
                                 onClick={() => stopRecording(false)}
-                                className="text-gray-500 hover:text-red-500 transition-colors"
+                                className="text-[#8fb3aa] hover:text-red-500 transition-colors"
                             >
                                 <Trash2 size={18} />
                             </button>
@@ -481,7 +481,7 @@ function ChatWindow({ selectedUser, onBack }) {
                             <button
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
-                                className="w-10 h-10 rounded-full text-gray-500 hover:bg-gray-100 active:scale-90 flex items-center justify-center flex-shrink-0 transition-all duration-200"
+                                className="w-10 h-10 rounded-full text-[#8fb3aa] hover:bg-[#163330] active:scale-90 flex items-center justify-center flex-shrink-0 transition-all duration-200"
                             >
                                 <Image size={20} />
                             </button>
@@ -490,7 +490,7 @@ function ChatWindow({ selectedUser, onBack }) {
                                 value={text}
                                 onChange={handleTyping}
                                 placeholder="Type a message..."
-                                className="flex-1 px-4 py-2.5 rounded-full bg-gray-100 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary"
+                                className="flex-1 px-4 py-2.5 rounded-full bg-[#163330] text-sm text-[#e6f4f0] focus:outline-none focus:ring-2 focus:ring-[#5ef2c8]"
                             />
                         </>
                     )}
@@ -510,7 +510,7 @@ function ChatWindow({ selectedUser, onBack }) {
                             className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark active:scale-90 shadow-md hover:shadow-lg transition-all duration-200 flex-shrink-0 disabled:opacity-60"
                         >
                             {uploading ? (
-                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                <div className="w-4 h-4 border-2 border-[#0a1a18] border-t-transparent rounded-full animate-spin"></div>
                             ) : (
                                 <Send size={18} />
                             )}
@@ -523,7 +523,7 @@ function ChatWindow({ selectedUser, onBack }) {
                             className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark active:scale-90 shadow-md transition-all duration-200 flex-shrink-0 disabled:opacity-60"
                         >
                             {uploading ? (
-                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                <div className="w-4 h-4 border-2 border-[#0a1a18] border-t-transparent rounded-full animate-spin"></div>
                             ) : (
                                 <Mic size={18} />
                             )}

@@ -9,11 +9,11 @@ function BottomNav() {
   const isStatus = location.pathname === '/status';
 
   return (
-    <div className="sm:hidden flex items-center justify-around bg-white border-t border-gray-200 py-2 pb-safe">
+    <div className="sm:hidden flex items-center justify-around bg-[#0f2624] border-t border-white/10 py-2 pb-safe">
       <button
         onClick={() => navigate('/chat')}
         className={`flex flex-col items-center gap-1 px-6 py-1.5 rounded-xl transition-colors ${
-          isChats ? 'text-primary' : 'text-gray-400'
+          isChats ? 'text-[#5ef2c8]' : 'text-[#8fb3aa]'
         }`}
       >
         <MessageCircle size={22} fill={isChats ? 'currentColor' : 'none'} strokeWidth={isChats ? 1.5 : 2} />
@@ -22,7 +22,7 @@ function BottomNav() {
       <button
         onClick={() => navigate('/status')}
         className={`flex flex-col items-center gap-1 px-6 py-1.5 rounded-xl transition-colors ${
-          isStatus ? 'text-primary' : 'text-gray-400'
+          isStatus ? 'text-[#5ef2c8]' : 'text-[#8fb3aa]'
         }`}
       >
         <CircleDot size={22} strokeWidth={isStatus ? 2.5 : 2} />

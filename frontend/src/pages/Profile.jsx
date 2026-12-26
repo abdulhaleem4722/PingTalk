@@ -36,24 +36,24 @@ function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-light dark:bg-bg-dark">
-      <div className="p-4 flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+    <div className="min-h-screen bg-[#0a1a18]">
+      <div className="p-4 flex items-center gap-3 border-b border-white/10 bg-[#0f2624]">
         <button
     onClick={() => navigate('/chat')}
-    className="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 active:bg-gray-200 dark:active:bg-gray-700 transition-colors"
+    className="w-9 h-9 rounded-full flex items-center justify-center text-[#8fb3aa] hover:bg-[#163330] active:bg-[#1d403c] transition-colors"
 >
     <ArrowLeft size={20} />
 </button>
-        <h1 className="font-semibold text-gray-900 dark:text-white">Profile</h1>
+        <h1 className="font-semibold text-[#e6f4f0]">Profile</h1>
       </div>
 
       <div className="flex flex-col items-center pt-12 px-4">
         <div className="relative">
-          <div className="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border-4 border-white dark:border-gray-800 shadow-lg">
+          <div className="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border-4 border-[#0a1a18] shadow-lg">
             {user?.profilePic ? (
               <img src={user.profilePic} alt="profile" className="w-full h-full object-cover" />
             ) : (
-              <User size={48} className="text-primary" />
+              <User size={48} className="text-[#5ef2c8]" />
             )}
           </div>
           <button
@@ -62,7 +62,7 @@ function Profile() {
             className="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors disabled:opacity-60"
           >
             {uploading ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-4 h-4 border-2 border-[#0a1a18] border-t-transparent rounded-full animate-spin"></div>
             ) : (
               <Camera size={18} />
             )}
@@ -76,8 +76,8 @@ function Profile() {
           />
         </div>
 
-        <h2 className="mt-4 text-xl font-semibold text-gray-900 dark:text-white">{user?.name}</h2>
-        <p className="text-gray-500 dark:text-gray-400 text-sm">{user?.email}</p>
+        <h2 className="mt-4 text-xl font-semibold text-[#e6f4f0]">{user?.name}</h2>
+        <p className="text-[#8fb3aa] text-sm">{user?.email}</p>
       </div>
     </div>
   );
