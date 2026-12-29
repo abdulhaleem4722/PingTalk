@@ -21,7 +21,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: 'https://ping-talk-rho.vercel.app',
+        origin: ['https://ping-talk-rho.vercel.app', 'https://pingtalk.abdulhaleem.site'],
         credentials: true,
     },
 });
@@ -112,7 +112,7 @@ function getReceiverSocketId(receiverId) {
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: 'https://ping-talk-rho.vercel.app',
+    origin: ['https://ping-talk-rho.vercel.app', 'https://pingtalk.abdulhaleem.site'],
     credentials: true,
 }));
 
